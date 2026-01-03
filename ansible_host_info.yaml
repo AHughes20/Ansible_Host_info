@@ -1,0 +1,24 @@
+---
+- name: this is new
+  hosts: rhel_hosts
+  become: yes
+  tasks:
+    - name: gather facts
+      ansible.builtin.setup:
+    
+    - name: display it
+     # debug: var=ansible_facts
+      debug:
+        msg: "{{ ansible_facts.all_ipv4_addresses }}"
+
+- name: gather win facts
+  hosts: win_hosts
+  become: yes
+  tasks:
+#    - name: gatherfacts
+ #     ansible.windows.setup:
+    
+   # - name: display it
+     # debug: var=ansible_facts
+    #  debug:
+     #   msg: "{{ ansible_facts.all_ipv4_addresses }}"

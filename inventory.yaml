@@ -1,0 +1,20 @@
+[rhel_hosts]
+rhel8 ansible_host=10.10.0.50
+rhel9 ansible_host=10.10.0.15
+#dns2 ansible_host=10.10.10.100
+pc1 ansible_host=10.10.10.52
+
+[win_hosts]
+caaro ansible_host=192.168.1.10
+
+[rhel_hosts:vars]
+ansible_user=falkor
+ansible_password=password
+ansible_become=yes
+ansible_become_pass=password
+
+[win_hosts:var]
+ansible_user=caaro
+ansible_password=Ar!ssa!23
+ansible_connection=winrm
+ansible_winrm_transport=basic
